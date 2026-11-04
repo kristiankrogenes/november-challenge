@@ -824,12 +824,10 @@
                   <label for="kmInput">Distance (km)</label>
                   <input
                     id="kmInput"
-                    type="number"
+                    type="text"
                     inputmode="decimal"
-                    step="0.01"
-                    min="0.1"
-                    max="100"
-                    placeholder="8.5"
+                    autocomplete="off"
+                    placeholder="8,5"
                   />
                 </div>
                 <div class="field">
@@ -1389,7 +1387,7 @@
         $("addForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const who = pick.querySelector("input:checked")?.value;
-          const km = parseFloat(String($("kmInput").value).replace(",", "."));
+          const km = Number(String($("kmInput").value).trim().replace(",", "."));
           const date = $("dateInput").value;
           if (!who) return setMsg("Pick who ran.", "err");
           if (!(km > 0 && km <= 100))
