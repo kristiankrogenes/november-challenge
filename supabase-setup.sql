@@ -9,6 +9,17 @@ create table if not exists public.runs (
   created_at timestamptz not null default now()
 );
 
+-- "create table if not exists" leaves an existing table alone, so refresh the allowed names explicitly.
+alter table public.runs drop constraint if exists runs_runner_check;
+alter table public.runs add constraint runs_runner_check
+  check (runner in ('Kristian', 'Peder', 'Erik', 'Lars', 'Jesper', 'Carl', 'Harald', 'Daniel'));
+
+-- Optional photo per run: the file name of a JPEG in the "run-photos" storage bucket.
+alter table public.runs add column if not exists photo_path text;
+alter table public.runs drop constraint if exists runs_photo_path_check;
+alter table public.runs add constraint runs_photo_path_check
+  check (photo_path ~ '^[A-Za-z0-9-]{1,64}\.jpg$');
+
 -- Anyone with the page link can read, add and delete runs (no login).
 alter table public.runs enable row level security;
 
@@ -32,3 +43,20 @@ begin
     alter publication supabase_realtime add table public.runs;
   end if;
 end $$;
+
+-- Run photos: a public bucket (anyone with the page link can view, add and delete photos, no login).
+-- The page shrinks photos to JPEGs of about 200 KB before uploading; 5 MB is just a safety cap.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('run-photos', 'run-photos', true, 5242880, array['image/jpeg'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "read run photos"   on storage.objects;
+drop policy if exists "add run photos"    on storage.objects;
+drop policy if exists "delete run photos" on storage.objects;
+
+create policy "read run photos"   on storage.objects for select to anon using (bucket_id = 'run-photos');
+create policy "add run photos"    on storage.objects for insert to anon with check (bucket_id = 'run-photos');
+create policy "delete run photos" on storage.objects for delete to anon using (bucket_id = 'run-photos');

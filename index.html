@@ -480,6 +480,46 @@
       .msg.ok {
         color: var(--good);
       }
+      .photo-pick {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .photo-pick input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .field .photo-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 14px;
+        border: 1px dashed var(--line);
+        border-radius: 3px;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--body);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: normal;
+        text-transform: none;
+        cursor: pointer;
+      }
+      .photo-pick input:focus-visible + .photo-btn {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .photo-pick img {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 3px;
+        border: 1px solid var(--line);
+      }
       .notice {
         font-size: 14px;
         color: var(--muted);
@@ -526,6 +566,43 @@
         font-family: var(--mono);
         font-weight: 600;
         white-space: nowrap;
+      }
+      .runs .ph {
+        grid-column: 2 / -1;
+      }
+      .runs .ph button {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: zoom-in;
+      }
+      .runs .ph img {
+        display: block;
+        height: 96px;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        background: var(--track);
+      }
+      dialog.photo-view {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - 32px);
+        cursor: zoom-out;
+      }
+      dialog.photo-view::backdrop {
+        background: rgb(0 0 0 / 0.85);
+      }
+      dialog.photo-view img {
+        display: block;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100dvh - 32px);
+        object-fit: contain;
+        border-radius: 4px;
       }
       .del {
         font: inherit;
@@ -636,8 +713,12 @@
           grid-area: km;
           text-align: right;
         }
-        .runs li > :last-child {
+        .runs .act {
           grid-area: del;
+        }
+        .runs .ph {
+          grid-column: 1 / -1;
+          padding-top: 6px;
         }
         .del {
           min-height: 44px;
@@ -770,6 +851,19 @@
                   placeholder="Intervals, long run, rain…"
                 />
               </div>
+              <div class="field">
+                <span class="fieldset-label">Photo (optional)</span>
+                <div class="photo-pick">
+                  <input id="photoInput" type="file" accept="image/*" />
+                  <label class="photo-btn" for="photoInput" id="photoBtn"
+                    >Add photo</label
+                  >
+                  <img id="photoPreview" alt="Selected photo" hidden />
+                  <button type="button" class="del" id="photoClear" hidden>
+                    Remove
+                  </button>
+                </div>
+              </div>
               <button class="primary" id="addBtn" type="submit">Log run</button>
               <p class="msg" id="formMsg" role="status"></p>
             </form>
@@ -784,6 +878,10 @@
         </div>
       </section>
     </div>
+
+    <dialog class="photo-view" id="photoView">
+      <img id="photoViewImg" alt="" />
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <script>
@@ -1119,7 +1217,7 @@
           sorted.forEach((run) => {
             const li = document.createElement("li");
             li.innerHTML =
-              '<span class="date num"></span><span class="rn"></span><span class="rk num"></span><span></span>';
+              '<span class="date num"></span><span class="rn"></span><span class="rk num"></span><span class="act"></span>';
             const d = new Date(run.date + "T12:00:00");
             li.children[0].textContent =
               d.toLocaleDateString("en-GB", {
@@ -1142,6 +1240,23 @@
                 pendingDelete === run.id ? "Confirm delete" : "Delete";
               b.addEventListener("click", () => onDelete(run.id));
               li.children[3].appendChild(b);
+            }
+            if (run.photo && dbRef) {
+              const src = photoUrl(run.photo);
+              const ph = document.createElement("div");
+              ph.className = "ph";
+              const pb = document.createElement("button");
+              pb.type = "button";
+              pb.setAttribute("aria-label", `View ${run.runner}'s photo`);
+              const img = document.createElement("img");
+              img.src = src;
+              img.alt = "";
+              img.loading = "lazy";
+              img.decoding = "async";
+              pb.appendChild(img);
+              pb.addEventListener("click", () => openPhoto(src, run.runner));
+              ph.appendChild(pb);
+              li.appendChild(ph);
             }
             list.appendChild(li);
           });
@@ -1184,6 +1299,88 @@
           m.className = "msg" + (kind ? " " + kind : "");
         }
 
+        // ---- photos ----
+        const BUCKET = "run-photos";
+        let photoBlob = null;
+        let previewUrl = null;
+        const photoUrl = (path) =>
+          dbRef.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+        const newPhotoName = () =>
+          (crypto.randomUUID
+            ? crypto.randomUUID()
+            : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)) +
+          ".jpg";
+
+        // Shrink to at most 1600 px on the long edge as a JPEG (~200 KB instead of several MB).
+        async function shrinkImage(file) {
+          const url = URL.createObjectURL(file);
+          try {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            const MAX = 1600;
+            const s = Math.min(
+              1,
+              MAX / Math.max(img.naturalWidth, img.naturalHeight),
+            );
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.naturalWidth * s));
+            c.height = Math.max(1, Math.round(img.naturalHeight * s));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            const blob = await new Promise((res) =>
+              c.toBlob(res, "image/jpeg", 0.82),
+            );
+            if (!blob) throw new Error("encode failed");
+            return blob;
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+
+        function clearPhoto() {
+          photoBlob = null;
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = null;
+          $("photoInput").value = "";
+          $("photoPreview").hidden = true;
+          $("photoPreview").removeAttribute("src");
+          $("photoClear").hidden = true;
+          $("photoBtn").textContent = "Add photo";
+        }
+
+        $("photoInput").addEventListener("change", async () => {
+          const file = $("photoInput").files[0];
+          if (!file) return;
+          $("addBtn").disabled = true;
+          setMsg("Preparing photo…");
+          try {
+            const blob = await shrinkImage(file);
+            clearPhoto();
+            photoBlob = blob;
+            previewUrl = URL.createObjectURL(blob);
+            $("photoPreview").src = previewUrl;
+            $("photoPreview").hidden = false;
+            $("photoClear").hidden = false;
+            $("photoBtn").textContent = "Change photo";
+            setMsg("");
+          } catch (err) {
+            clearPhoto();
+            setMsg("Couldn't read that image. Try a JPEG or PNG.", "err");
+          } finally {
+            $("addBtn").disabled = false;
+          }
+        });
+        $("photoClear").addEventListener("click", clearPhoto);
+
+        function openPhoto(src, who) {
+          const dlg = $("photoView");
+          $("photoViewImg").src = src;
+          $("photoViewImg").alt = `Photo from ${who}'s run`;
+          if (dlg.showModal) dlg.showModal();
+          else window.open(src, "_blank");
+        }
+        $("photoView").addEventListener("click", () => $("photoView").close());
+
         $("addForm").addEventListener("submit", async (e) => {
           e.preventDefault();
           const who = pick.querySelector("input:checked")?.value;
@@ -1203,21 +1400,42 @@
             localStorage.setItem("nov200-runner", who);
           } catch (e2) {}
           $("addBtn").disabled = true;
+          let photoPath = null;
           try {
+            if (photoBlob) {
+              setMsg("Uploading photo…");
+              photoPath = newPhotoName();
+              const up = await dbRef.storage
+                .from(BUCKET)
+                .upload(photoPath, photoBlob, {
+                  contentType: "image/jpeg",
+                  cacheControl: "31536000",
+                });
+              if (up.error) {
+                photoPath = null;
+                throw Object.assign(up.error, { photo: true });
+              }
+            }
             const { error } = await dbRef.from("runs").insert({
               runner: who,
               km: Math.round(km * 100) / 100,
               date,
               note: $("noteInput").value.trim().slice(0, 80) || null,
+              photo_path: photoPath,
             });
             if (error) throw error;
             await loadRuns();
             $("kmInput").value = "";
             $("noteInput").value = "";
+            clearPhoto();
             setMsg(`Logged ${fmt(km)} km for ${who}.`, "ok");
           } catch (err) {
+            // Don't leave an orphaned photo behind if the run itself wasn't saved.
+            if (photoPath) dbRef.storage.from(BUCKET).remove([photoPath]);
             setMsg(
-              "Couldn't save the run. Check your connection and try again.",
+              err && err.photo
+                ? "Couldn't upload the photo. Try again, or remove it and log the run without one."
+                : "Couldn't save the run. Check your connection and try again.",
               "err",
             );
           } finally {
@@ -1232,9 +1450,11 @@
             return;
           }
           pendingDelete = null;
+          const photo = runs.find((r) => r.id === id)?.photo;
           try {
             const { error } = await dbRef.from("runs").delete().eq("id", id);
             if (error) throw error;
+            if (photo) dbRef.storage.from(BUCKET).remove([photo]);
             await loadRuns();
           } catch (e) {
             setMsg("Couldn't delete that run. Try again.", "err");
@@ -1249,7 +1469,7 @@
         async function loadRuns() {
           const { data, error } = await dbRef
             .from("runs")
-            .select("id, runner, km, date, note, created_at");
+            .select("id, runner, km, date, note, photo_path, created_at");
           if (error) {
             $("status").textContent = "Couldn't load runs, reload to retry";
             return;
@@ -1261,6 +1481,7 @@
               km: Number(r.km),
               date: r.date,
               note: r.note || "",
+              photo: r.photo_path || null,
               at: Date.parse(r.created_at) || 0,
             }))
             .filter(
