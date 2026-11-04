@@ -1018,7 +1018,12 @@
         <div class="meta"><span class="runs-n"></span><span class="need"></span><span class="owe"></span></div>`;
             row.querySelector(".rank").textContent = i + 1;
             row.querySelector(".dot").style.background = `var(${r.color})`;
-            row.querySelector(".nm").textContent = r.name;
+            row.querySelector(".nm").textContent =
+              i === ordered.length - 1 &&
+              ordered.length > 1 &&
+              s.km < t[ordered[0].name].km
+                ? `${r.name} 🐍`
+                : r.name;
             const c = row.querySelector(".chip");
             c.classList.add(chip[0]);
             c.textContent = chip[1];
