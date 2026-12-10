@@ -625,6 +625,566 @@
         padding: 14px 0;
       }
 
+      /* Tabs */
+      .tabs {
+        display: flex;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: -12px;
+      }
+      .tabs button {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+        color: var(--muted);
+        padding: 6px 14px 8px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .tabs button[aria-selected="true"] {
+        color: var(--fg);
+        border-bottom-color: var(--accent);
+      }
+      .panel {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .panel[hidden] {
+        display: none;
+      }
+
+      /* Summary */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 16px;
+      }
+      .quip {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+      .quip b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .s-hero h1 {
+        font-size: clamp(52px, 12vw, 104px);
+        font-weight: 900;
+      }
+      .s-hero h1 span {
+        color: var(--accent);
+      }
+      .s-hero p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        max-width: 56ch;
+      }
+      .tile.wide {
+        grid-column: span 2;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 22px;
+      }
+      /* Hero tiles: category first, number revealed on click */
+      .tile {
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 14px 16px;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .tile:not(.shown):hover {
+        border-color: var(--accent);
+      }
+      .tile .l {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 21px;
+        text-transform: uppercase;
+        line-height: 1;
+        letter-spacing: 0.01em;
+      }
+      .tile .ans {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .tile .ans.pop {
+        animation: pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+        transform-origin: left bottom;
+      }
+      .tile .v {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 44px;
+        line-height: 1;
+      }
+      .tile.hot .v {
+        color: var(--accent);
+      }
+      .tile .v.hid {
+        color: var(--muted);
+        opacity: 0.45;
+      }
+      .tile .s {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .podium {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: end;
+        gap: 10px;
+      }
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+        min-width: 0;
+      }
+      .step .pn {
+        font-weight: 600;
+        font-size: 17px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .step .pk {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .step .block {
+        width: 100%;
+        background: var(--track);
+        border-top: 6px solid;
+        border-radius: 4px 4px 0 0;
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: 44px;
+        line-height: 1;
+        padding-top: 12px;
+      }
+      .res {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+      }
+      .res li {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: baseline;
+        padding: 8px 2px;
+        border-top: 1px solid var(--line);
+      }
+      .res .rr {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--muted);
+      }
+      .res .rn2 {
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .res .rn2 em {
+        font-style: normal;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .res .rk2 {
+        font-family: var(--mono);
+        font-weight: 600;
+      }
+      /* Award show: one award at a time, title first, winner on reveal */
+      .stage {
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+        padding: 32px 20px;
+      }
+      .stage .emo {
+        font-size: 72px;
+        line-height: 1;
+      }
+      .stage .t {
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: clamp(40px, 9vw, 72px);
+        text-transform: uppercase;
+        line-height: 0.95;
+        text-wrap: balance;
+      }
+      .stage .tease {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      .stage .reveal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .stage .reveal.pop {
+        animation: pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.5);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .stage .w {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 22px;
+      }
+      .stage .w span {
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: clamp(44px, 10vw, 80px);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .stage .st {
+        font-family: var(--mono);
+        font-size: 14px;
+      }
+      .stage .q {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 44ch;
+      }
+      .stage-ctl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        margin-top: 12px;
+      }
+      .stage-ctl button {
+        min-height: 48px;
+        min-width: 110px;
+      }
+      button.ghost {
+        font: inherit;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 11px 16px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: var(--surface);
+        color: var(--fg);
+        cursor: pointer;
+      }
+      button.ghost:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .pips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+      }
+      .pips i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--track);
+      }
+      .pips i.done {
+        background: var(--muted);
+      }
+      .pips i.now {
+        background: var(--accent);
+      }
+      .heat-grid {
+        display: grid;
+        grid-template-columns: 64px repeat(30, minmax(0, 1fr));
+        gap: 2px;
+        align-items: center;
+      }
+      .heat-grid .hn {
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .heat-grid .dl {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .heat-grid .c {
+        aspect-ratio: 1;
+        border-radius: 2px;
+        background: var(--track);
+      }
+      .heat-grid .c.void {
+        background: transparent;
+        outline: 1px dashed var(--bad);
+        outline-offset: -1px;
+      }
+      .facts {
+        margin: 14px 0 0;
+        padding-left: 18px;
+        font-size: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .hbars {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .hb {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr) 104px;
+        gap: 10px;
+        align-items: center;
+        font-size: 13.5px;
+      }
+      .hb .lab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .hb .track {
+        height: 16px;
+        background: var(--track);
+        border-radius: 2px;
+        display: flex;
+        overflow: hidden;
+      }
+      .hb .track i {
+        display: block;
+        height: 100%;
+      }
+      .hb .val {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        text-align: right;
+      }
+      .kws {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 10px;
+      }
+      .kw .v {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 36px;
+        line-height: 1;
+      }
+      .kw .v small {
+        font-size: 18px;
+        color: var(--muted);
+      }
+      .kw .l {
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .kw .q {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .quotes {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .quotes blockquote {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid;
+        border-radius: 6px;
+        padding: 14px 16px;
+      }
+      .quotes p {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .quotes footer {
+        margin-top: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .finish {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .finish li {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 12px;
+        padding: 9px 2px;
+        border-top: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .finish li:first-child {
+        border-top: 0;
+      }
+      .finish .fd {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .finish .fn {
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .finish em {
+        font-style: normal;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .album {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+      }
+      .album figure {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .album button {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: var(--track);
+        cursor: zoom-in;
+      }
+      .album img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+      .album figcaption {
+        padding: 10px 12px 12px;
+        border-top: 4px solid;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+      .album figcaption q {
+        font-weight: 500;
+        font-size: 14.5px;
+        line-height: 1.35;
+      }
+      .album figcaption span {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: auto;
+      }
+      @media (max-width: 640px) {
+        .album {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .album figcaption q {
+          font-size: 13px;
+        }
+      }
+      .outro {
+        text-align: center;
+        padding: 24px 8px 0;
+      }
+      .outro .big {
+        font-family: var(--display);
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: clamp(36px, 8vw, 64px);
+        line-height: 0.95;
+      }
+      .outro p {
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 12px auto 0;
+      }
+
+      @media (max-width: 640px) {
+        .heat-grid {
+          grid-template-columns: 50px repeat(30, minmax(0, 1fr));
+          gap: 1px;
+        }
+        .heat-grid .dl {
+          font-size: 9px;
+        }
+        .hb {
+          grid-template-columns: 62px minmax(0, 1fr) 84px;
+          gap: 8px;
+        }
+        .step .block {
+          font-size: 34px;
+        }
+        .tiles {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tile .v {
+          font-size: 34px;
+        }
+      }
       @media (max-width: 640px) {
         .wrap {
           padding-top: 20px;
@@ -735,11 +1295,24 @@
         .bar .fill {
           transition: none;
         }
+        .stage .reveal.pop,
+        .tile .ans.pop {
+          animation: none;
+        }
       }
     </style>
   </head>
   <body>
     <div class="wrap">
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tabBtnTracker" aria-controls="tracker" aria-selected="true">
+          Tracker
+        </button>
+        <button type="button" role="tab" id="tabBtnSummary" aria-controls="summary" aria-selected="false">
+          Summary 🏁
+        </button>
+      </nav>
+      <div class="panel" id="tracker" role="tabpanel" aria-labelledby="tabBtnTracker">
       <header class="hero">
         <div>
           <div class="eyebrow">Running challenge · 1–30 November 2026</div>
@@ -875,6 +1448,10 @@
           </div>
         </div>
       </section>
+      </div>
+      <div class="panel" id="summary" role="tabpanel" aria-labelledby="tabBtnSummary" hidden>
+        <div class="panel" id="summaryBody"></div>
+      </div>
     </div>
 
     <dialog class="photo-view" id="photoView">
@@ -1265,12 +1842,724 @@
           });
         }
 
+        // ---- summary ----
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const dayN = (r) => +r.date.slice(8);
+        const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const WD_LONG = [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ];
+        const wdOf = (d) => (new Date(YEAR, MONTH, d).getDay() + 6) % 7;
+        const dot = (c) => `<i class="dot" style="background:${c}"></i>`;
+        const top = (arr, f) => {
+          const m = Math.max(...arr.map(f));
+          return arr.filter((p) => Math.abs(f(p) - m) < 1e-9);
+        };
+        const low = (arr, f) => top(arr, (p) => -f(p));
+        const hhmm = (ms) => {
+          const d = new Date(ms);
+          return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        };
+        // Minutes after 04:00, so a run logged at 00:30 counts as "late", not "early".
+        const clockMin = (ms) => {
+          const d = new Date(ms);
+          return ((d.getHours() - 4 + 24) % 24) * 60 + d.getMinutes();
+        };
+
+        // Hand-picked notes for the quote wall (looked up live, skipped if deleted).
+        const QUOTES = [
+          { runner: "Erik", date: "2026-11-09", match: /we choose/i },
+          { runner: "Daniel", date: "2026-11-23", match: /sluttet/i, after: true },
+          { runner: "Lars", date: "2026-11-14", match: /veni/i },
+          { runner: "Harald", date: "2026-11-11", match: /tankene/i },
+          { runner: "Erik", date: "2026-11-14", match: /oppdrive/i },
+          { runner: "Kristian", date: "2026-11-09", match: /future/i },
+          { runner: "Lars", date: "2026-11-25", match: /600kg/i },
+          { runner: "Jesper", date: "2026-11-30", match: /2km/i },
+          { runner: "Harald", date: "2026-11-19", match: /lærtruse/i },
+        ];
+        const KEYWORDS = [
+          {
+            re: /f[åa][bp]ro/i,
+            label: "Fåbro",
+            q: "Ran there once, on day 1. Has haunted the notes ever since.",
+          },
+          {
+            re: /møll|hamsterhjul/i,
+            label: "Treadmill",
+            q: "Runs on the hamster wheel. It's Oslo in November, nobody's judging.",
+          },
+          {
+            re: /pump/i,
+            label: "Pump",
+            q: "Runs that were secretly just a warm-up for the pump.",
+          },
+          {
+            re: /gym|styrke|legday|powerlift|plater|vekter/i,
+            label: "Gym",
+            q: "Runs where the real destination was the barbell.",
+          },
+          {
+            re: /glatt|snø/i,
+            label: "Ice & snow",
+            q: "Bambi moments on the glattis.",
+          },
+          {
+            re: /bigman/i,
+            label: "Bigman",
+            q: "Confirmed sightings. Identity remains classified.",
+          },
+        ];
+
+        function renderSummary() {
+          const box = $("summaryBody");
+          if (!runs.length) {
+            box.innerHTML = `<p class="notice">${loaded ? "No runs to summarise yet." : "Crunching the numbers…"}</p>`;
+            return;
+          }
+          const t = totals();
+          const P = RUNNERS.map((r) => {
+            const mine = runs
+              .filter((x) => x.runner === r.name)
+              .sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at);
+            const per = new Array(DAYS + 1).fill(0);
+            mine.forEach((x) => (per[dayN(x)] += x.km));
+            let cum = 0,
+              crossed = null;
+            for (let d = 1; d <= DAYS; d++) {
+              cum += per[d];
+              if (crossed === null && cum >= GOAL) crossed = d;
+            }
+            const days = [...new Set(mine.map(dayN))].sort((a, b) => a - b);
+            let gap = { len: 0, from: 0, to: 0 };
+            for (let i = 1; i < days.length; i++) {
+              const len = days[i] - days[i - 1] - 1;
+              if (len > gap.len)
+                gap = { len, from: days[i - 1] + 1, to: days[i] - 1 };
+            }
+            const km = t[r.name].km;
+            const h1 = mine
+              .filter((x) => dayN(x) <= 15)
+              .reduce((a, x) => a + x.km, 0);
+            return {
+              name: r.name,
+              color: `var(${r.color})`,
+              runs: mine,
+              n: mine.length,
+              km,
+              per,
+              crossed,
+              gap,
+              h1,
+              h2: km - h1,
+              activeDays: days.length,
+              avg: mine.length ? km / mine.length : 0,
+              photos: mine.filter((x) => x.photo).length,
+              notes: mine.filter((x) => x.note).length,
+              longest: mine.reduce((a, x) => (!a || x.km > a.km ? x : a), null),
+              shortest: mine.reduce(
+                (a, x) => (!a || x.km < a.km ? x : a),
+                null,
+              ),
+            };
+          });
+          const active = P.filter((p) => p.n > 0);
+          const ranked = P.slice().sort(
+            (a, b) => b.km - a.km || a.name.localeCompare(b.name),
+          );
+          const total = P.reduce((a, p) => a + p.km, 0);
+          const owedTotal = P.reduce((a, p) => a + owed(p.km), 0);
+          const finishers = P.filter((p) => p.km >= GOAL).length;
+          const groupGoal = GOAL * NAMES.length;
+          const lastDay = Math.max(
+            challengeDay(),
+            ...runs.map(dayN),
+          );
+
+          const dayKm = new Array(DAYS + 1).fill(0),
+            dayRuns = new Array(DAYS + 1).fill(0);
+          runs.forEach((x) => {
+            dayKm[dayN(x)] += x.km;
+            dayRuns[dayN(x)]++;
+          });
+          let groupCross = null,
+            gc = 0;
+          for (let d = 1; d <= DAYS; d++) {
+            gc += dayKm[d];
+            if (groupCross === null && gc >= groupGoal) groupCross = d;
+          }
+          const emptyDays = [];
+          for (let d = 1; d <= lastDay; d++)
+            if (!dayRuns[d]) emptyDays.push(d);
+          let busiest = 1;
+          for (let d = 1; d <= DAYS; d++)
+            if (
+              dayRuns[d] > dayRuns[busiest] ||
+              (dayRuns[d] === dayRuns[busiest] && dayKm[d] > dayKm[busiest])
+            )
+              busiest = d;
+
+          const H = [];
+
+          // --- Hero ---
+          const marathons = total / 42.195;
+          const grandiosa = Math.round((total * 65) / 1400);
+          H.push(`
+            <header class="s-hero">
+              <div class="eyebrow">The final report · November 2026</div>
+              <h1>The <span>verdict</span></h1>
+              <p>Thirty days. ${NAMES.length} runners. One leaderboard. Place your guesses, then we reveal.</p>
+              <div class="tiles" id="heroTiles"></div>
+            </header>`);
+          heroTiles = [
+            {
+              l: "Total km run",
+              v: fmt(total) + " km",
+              s: `${Math.round((total / groupGoal) * 100)}% of the ${groupGoal} km target`,
+              hot: true,
+            },
+            {
+              l: "Runs logged",
+              v: String(runs.length),
+              s: `${fmt(total / runs.length)} km per run on average`,
+            },
+            {
+              l: "Marathons' worth",
+              v: marathons.toFixed(1),
+              s: `or Oslo → Bergen ${(total / 463).toFixed(1)} times`,
+            },
+            {
+              l: `Day we hit ${groupGoal} km as a group`,
+              v: groupCross ? groupCross + ". Nov" : "Never",
+              s: groupCross ? `${DAYS - groupCross} days early` : "Not our finest hour",
+            },
+            {
+              l: "Grandiosas burned",
+              v: "≈" + grandiosa,
+              s: "at ~65 kcal/km. Earned, honestly.",
+            },
+            {
+              l: "Beers burned",
+              v: "≈" + Math.round((total * 65) / 215) + " 🍺",
+              s: "halvlitere at ~215 kcal each. Skål, you've earned them.",
+            },
+            {
+              l: "Money to Kreftforeningen",
+              wide: true,
+              v: kr(owedTotal),
+              s:
+                owedTotal === 0
+                  ? `All ${NAMES.length} made it. Great for our wallets, slightly awkward for our conscience.`
+                  : `${NAMES.length - finishers} of us fell short. Pay up.`,
+              hot: true,
+            },
+          ];
+
+          // --- Podium + full results ---
+          const podOrder = [ranked[1], ranked[0], ranked[2]].filter(Boolean);
+          const heights = { 0: 150, 1: 110, 2: 80 };
+          const last = ranked[ranked.length - 1];
+          H.push(`
+            <section>
+              <div class="section-head"><h2>The podium</h2><span class="eyebrow">Final standings</span></div>
+              <div class="card">
+                <div class="podium">
+                  ${podOrder
+                    .map((p) => {
+                      const i = ranked.indexOf(p);
+                      return `<div class="step"><span class="pn">${dot(p.color)}${esc(p.name)}</span><span class="pk num">${fmt(p.km)} km</span><div class="block num" style="height:${heights[i]}px;border-top-color:${p.color}">${i + 1}</div></div>`;
+                    })
+                    .join("")}
+                </div>
+                <ol class="res">
+                  ${ranked
+                    .slice(3)
+                    .map((p, j) => {
+                      const i = j + 3;
+                      const isLast = p === last && ranked.length > 1;
+                      const prev = ranked[i - 1];
+                      const note = isLast
+                        ? p.km >= GOAL
+                          ? `🐍 cleared 80 by ${Math.round((p.km - GOAL) * 1000)} m`
+                          : `🐍 ${fmt(GOAL - p.km)} km short`
+                        : prev.km - p.km < 1.5
+                          ? `${Math.round((prev.km - p.km) * 1000)} m behind ${esc(prev.name)}`
+                          : "";
+                      return `<li><span class="rr num">${i + 1}</span><span class="rn2">${dot(p.color)}${esc(p.name)}${note ? `<em>${note}</em>` : ""}</span><span class="rk2 num">${fmt(p.km)} km</span></li>`;
+                    })
+                    .join("")}
+                </ol>
+              </div>
+            </section>`);
+
+          // --- Awards ---
+          const A = [];
+          const add = (emo, title, ws, stat, q) => {
+            if (ws.length) A.push({ emo, title, ws, stat, q });
+          };
+          {
+            const w = top(active, (p) => p.km);
+            add("👑", "The Central Banker", w,
+              `${fmt(w[0].km)} km · ${Math.round((w[0].km / GOAL) * 100)}% of the goal`,
+              `Hit 80 km and just kept depositing. ${fmt(w[0].km - GOAL)} km of pure surplus, compounding nicely.`);
+          }
+          {
+            const w = top(active, (p) => p.n);
+            add("🔁", "The Commuter", w,
+              `${w[0].n} runs on ${w[0].activeDays} different days`,
+              "Out the door more often than anyone. Usually on the way to the gym.");
+          }
+          {
+            const w = top(active, (p) => p.longest.km);
+            const p = w[0];
+            const rest = p.n > 1 ? (p.km - p.longest.km) / (p.n - 1) : 0;
+            add("🩸", "First Blood", w,
+              `${fmt(p.longest.km)} km on ${dayN(p.longest)}. Nov · longest run`,
+              p.n > 1
+                ? `Then averaged ${fmt(rest)} km over the next ${p.n - 1} runs. Front-loading is a strategy.`
+                : "One run. One legend.");
+          }
+          {
+            const w = top(active.filter((p) => p.n >= 3), (p) => p.avg);
+            add("🦒", "Big Strides", w,
+              `${fmt(w[0]?.avg || 0)} km per run on average`,
+              "Treats every run like it's the long run.");
+          }
+          {
+            const w = low(active, (p) => p.shortest.km);
+            add("🤏", "Was That It?", w,
+              `${w[0].shortest.km.toFixed(2)} km on ${dayN(w[0].shortest)}. Nov · shortest run`,
+              "Technically a run. The database accepted it, so we have to as well.");
+          }
+          {
+            const w = top(active, (p) => p.photos);
+            add("📸", "Pics or It Didn't Happen", w,
+              `${w[0].photos} photos from ${w[0].n} runs`,
+              "Strava who? Full-time content creator.");
+          }
+          {
+            const w = low(active, (p) => p.photos / p.n);
+            add("🙈", "Camera Shy", w,
+              `${w[0].photos} photo${w[0].photos === 1 ? "" : "s"} from ${w[0].n} runs`,
+              "We'll just have to take their word for it.");
+          }
+          {
+            const w = low(active, (p) => p.notes / p.n);
+            add("🤫", "The Silent Type", w,
+              `notes on ${w[0].notes} of ${w[0].n} runs`,
+              "Lets the legs do the talking.");
+          }
+          if (ranked.length > 1) {
+            const p = last;
+            add("🐍", "The Snake", [p],
+              p.km >= GOAL
+                ? `${fmt(p.km)} km · over the line by ${Math.round((p.km - GOAL) * 1000)} m`
+                : `${fmt(p.km)} km · ${fmt(GOAL - p.km)} km short`,
+              p.km >= GOAL
+                ? `Crossed 80 on ${p.crossed}. Nov with ${kr(Math.round((p.km - GOAL) * FINE))} of margin. Living dangerously, or perfectly calibrated?`
+                : `Owes Kreftforeningen ${kr(owed(p.km))}. Thank you for your service.`);
+          }
+          {
+            const w = top(active, (p) => p.gap.len);
+            if (w[0].gap.len > 0)
+              add("🛋️", "Sofa Sabbatical", w,
+                `${w[0].gap.len} days in a row without a run (${w[0].gap.from}.–${w[0].gap.to}. Nov)`,
+                "Rest is part of training. So, eventually, is running.");
+          }
+          {
+            const w = top(active.filter((p) => p.h2 > 0), (p) => p.h1 / p.h2);
+            if (w.length)
+              add("📉", "The November Fade", w,
+                `${fmt(w[0].h1)} km in the first half → ${fmt(w[0].h2)} km in the second`,
+                "Started like a rocket. Finished like… well, they finished.");
+          }
+          {
+            const w = top(active, (p) => Math.max(...p.runs.map((x) => clockMin(x.at))));
+            const r = w[0].runs.reduce((a, x) => (clockMin(x.at) > clockMin(a.at) ? x : a));
+            add("🌙", "Night Shift", w,
+              `logged a run at ${hhmm(r.at)} on ${dayN(r)}. Nov`,
+              "Some people sleep. Others update the leaderboard.");
+          }
+          {
+            const w = low(active, (p) => Math.min(...p.runs.map((x) => clockMin(x.at))));
+            const r = w[0].runs.reduce((a, x) => (clockMin(x.at) < clockMin(a.at) ? x : a));
+            add("🌅", "Early Bird", w,
+              `logged a run at ${hhmm(r.at)} on ${dayN(r)}. Nov`,
+              "Done before the rest of us found the snooze button.");
+          }
+          {
+            const w = active.filter((p) => p.shortest.km >= 5);
+            if (w.length)
+              add("🧱", "Minimum Wage", w,
+                `never ran less than 5 km`,
+                "Refuses to lace up for anything shorter. Respect.");
+          }
+          // Show order: same winner never twice in a row (with today's data), the big ones near the end, the snake last.
+          const SHOW_ORDER = [
+            "Early Bird",
+            "Was That It?",
+            "The Commuter",
+            "Camera Shy",
+            "Big Strides",
+            "Night Shift",
+            "Sofa Sabbatical",
+            "Pics or It Didn't Happen",
+            "The Silent Type",
+            "First Blood",
+            "Minimum Wage",
+            "The November Fade",
+            "The Central Banker",
+            "The Snake",
+          ];
+          A.sort(
+            (a, b) =>
+              SHOW_ORDER.indexOf(a.title) - SHOW_ORDER.indexOf(b.title),
+          );
+          awards = A;
+          if (awardIdx >= A.length) {
+            awardIdx = 0;
+            awardShown = false;
+          }
+          H.push(`
+            <section>
+              <div class="section-head"><h2>The awards</h2><span class="eyebrow">Earned with data, not merit · ← → keys work too</span></div>
+              <div class="card stage" id="awardStage" aria-live="polite"></div>
+              <div class="stage-ctl">
+                <button type="button" class="ghost" id="awPrev">← Back</button>
+                <div class="pips" id="awPips" aria-hidden="true"></div>
+                <button type="button" class="primary" id="awNext">Reveal</button>
+              </div>
+            </section>`);
+
+          // --- Heatmap ---
+          const maxCell = Math.max(...P.flatMap((p) => p.per));
+          let grid = `<span></span>`;
+          for (let d = 1; d <= DAYS; d++)
+            grid += `<span class="dl">${[1, 5, 10, 15, 20, 25, 30].includes(d) ? d : ""}</span>`;
+          ranked.forEach((p) => {
+            grid += `<span class="hn">${esc(p.name)}</span>`;
+            for (let d = 1; d <= DAYS; d++) {
+              const km = p.per[d];
+              if (km > 0)
+                grid += `<span class="c" title="${esc(p.name)} · ${d}. Nov · ${fmt(km)} km" style="background:${p.color};opacity:${(0.3 + 0.7 * Math.min(km / Math.min(maxCell, 15), 1)).toFixed(2)}"></span>`;
+              else
+                grid += `<span class="c${emptyDays.includes(d) ? " void" : ""}" title="${d}. Nov · rest"></span>`;
+            }
+          });
+          const facts = [];
+          facts.push(
+            `<b>Busiest day:</b> ${WD_LONG[wdOf(busiest)]} ${busiest}. Nov, with ${dayRuns[busiest]} runs and ${fmt(dayKm[busiest])} km. The group ran more than one full challenge in a single day.`,
+          );
+          if (emptyDays.length)
+            facts.push(
+              `<b>${emptyDays.map((d) => `${WD_LONG[wdOf(d)]} ${d}. Nov`).join(", ")}:</b> not a single run. ${emptyDays.includes(busiest + 1) ? "Coincidentally the day after the busiest day. We'll assume it was planned recovery 🍺." : "A collective day of reflection."}`,
+            );
+          facts.push(
+            `<b>Day 1:</b> ${new Set(runs.filter((x) => dayN(x) === 1).map((x) => x.runner)).size} of ${NAMES.length} ran on the very first day, for ${fmt(dayKm[1])} km. Enthusiasm was high.`,
+          );
+          H.push(`
+            <section>
+              <div class="section-head"><h2>The month, square by square</h2><span class="eyebrow">Darker = longer run</span></div>
+              <div class="card">
+                <div class="heat-grid" role="img" aria-label="Runs per runner per day in November">${grid}</div>
+                <ul class="facts">${facts.map((f) => `<li>${f}</li>`).join("")}</ul>
+              </div>
+            </section>`);
+
+          // --- Weekdays ---
+          const wdKm = new Array(7).fill(0),
+            wdRuns = new Array(7).fill(0);
+          runs.forEach((x) => {
+            wdKm[wdOf(dayN(x))] += x.km;
+            wdRuns[wdOf(dayN(x))]++;
+          });
+          const wdMax = Math.max(...wdKm);
+          const wdTop = wdKm.indexOf(wdMax),
+            wdLow = wdKm.indexOf(Math.min(...wdKm)),
+            wdMostRuns = wdRuns.indexOf(Math.max(...wdRuns));
+          H.push(`
+            <section>
+              <div class="section-head"><h2>Favourite day to suffer</h2><span class="eyebrow">km per weekday</span></div>
+              <div class="card">
+                <div class="hbars">
+                  ${WD.map(
+                    (w, i) => `<div class="hb"><span class="lab">${w}</span><span class="track"><i style="width:${(wdKm[i] / wdMax) * 100}%;background:${i === wdTop ? "var(--accent)" : "var(--muted)"}"></i></span><span class="val num">${fmt(wdKm[i])} km · ${wdRuns[i]}</span></div>`,
+                  ).join("")}
+                </div>
+                <p class="quip"><b>${WD_LONG[wdTop]}</b> is long-run day: most kilometres. <b>${WD_LONG[wdMostRuns]}</b> had the most runs${wdMostRuns === 0 ? " (new week, new me)" : ""}. <b>${WD_LONG[wdLow]}</b> came last, the official day of “I'll go tomorrow”.</p>
+              </div>
+            </section>`);
+
+          // --- Fade ---
+          const h1Total = P.reduce((a, p) => a + p.h1, 0);
+          const fadeMax = Math.max(...P.map((p) => p.km));
+          H.push(`
+            <section>
+              <div class="section-head"><h2>The November fade</h2><span class="eyebrow">1–15 Nov vs 16–30 Nov</span></div>
+              <div class="card">
+                <div class="hbars">
+                  ${ranked
+                    .map(
+                      (p) => `<div class="hb"><span class="lab">${dot(p.color)}${esc(p.name)}</span><span class="track"><i style="width:${(p.h1 / fadeMax) * 100}%;background:${p.color}"></i><i style="width:${(p.h2 / fadeMax) * 100}%;background:${p.color};opacity:.4"></i></span><span class="val num">${fmt(p.h1)} + ${fmt(p.h2)}</span></div>`,
+                    )
+                    .join("")}
+                </div>
+                <p class="quip"><b>${Math.round((h1Total / total) * 100)}%</b> of all kilometres were run in the first half of the month. ${P.filter((p) => p.h2 < p.h1).length === NAMES.length ? "Every single one of us ran less in the second half." : ""} By late November the motivation had apparently moved to Fåbro. Solid colour = first half, faded = second half.</p>
+              </div>
+            </section>`);
+
+          // --- Finish order ---
+          const fin = P.filter((p) => p.crossed).sort(
+            (a, b) => a.crossed - b.crossed || a.name.localeCompare(b.name),
+          );
+          if (fin.length)
+            H.push(`
+            <section>
+              <div class="section-head"><h2>Crossing the line</h2><span class="eyebrow">The day each runner passed 80 km</span></div>
+              <div class="card">
+                <ol class="finish">
+                  ${fin
+                    .map((p, i) => {
+                      const extra = p.per.slice(p.crossed + 1).reduce((a, v) => a + v, 0);
+                      const left = DAYS - p.crossed;
+                      const em =
+                        i === 0
+                          ? `first to 80, with ${left} days to spare. Then ran another ${fmt(extra)} km just to make a point.`
+                          : left === 0
+                            ? "on the very last day. Pure drama."
+                            : left <= 2
+                              ? `${left} day${left === 1 ? "" : "s"} before the deadline. Cutting it fine.`
+                              : extra > 0
+                                ? `${left} days to spare, plus ${fmt(extra)} km of bonus content.`
+                                : `${left} days to spare, then hung up the shoes.`;
+                      return `<li><span class="fd num">${p.crossed}. Nov</span><span><span class="fn">${dot(p.color)}${esc(p.name)}</span> <em>${em}</em></span></li>`;
+                    })
+                    .join("")}
+                </ol>
+              </div>
+            </section>`);
+
+          // --- Notes ---
+          const kws = KEYWORDS.map((k) => ({
+            ...k,
+            n: runs.filter((x) => k.re.test(x.note)).length,
+          })).filter((k) => k.n > 0);
+          const quotes = QUOTES.map((q) => {
+            const r = runs.find(
+              (x) => x.runner === q.runner && x.date === q.date && q.match.test(x.note),
+            );
+            if (!r) return null;
+            let cap = `${r.runner} · ${dayN(r)}. Nov · ${fmt(r.km)} km`;
+            if (q.after) {
+              const more = runs.filter((x) => x.runner === r.runner && (x.date > r.date || (x.date === r.date && x.at > r.at))).length;
+              if (more) cap += ` · ran ${more} more time${more === 1 ? "" : "s"} after this`;
+            }
+            return { r, cap, color: P.find((p) => p.name === r.runner).color };
+          }).filter(Boolean);
+          const withNotes = runs.filter((x) => x.note).length;
+          H.push(`
+            <section>
+              <div class="section-head"><h2>Notes from the field</h2><span class="eyebrow">${withNotes} of ${runs.length} runs came with commentary</span></div>
+              <div class="kws">
+                ${kws.map((k) => `<div class="card kw"><div class="v num">${k.n}<small>×</small></div><div class="l">${esc(k.label)}</div><div class="q">${esc(k.q)}</div></div>`).join("")}
+              </div>
+              ${quotes.length ? `<div class="quotes">${quotes.map((q) => `<blockquote style="border-left-color:${q.color}"><p>“${esc(q.r.note)}”</p><footer>${esc(q.cap)}</footer></blockquote>`).join("")}</div>` : ""}
+            </section>`);
+
+          // --- Photo album ---
+          const pics = dbRef
+            ? runs
+                .filter((x) => x.photo)
+                .sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at)
+            : [];
+          if (pics.length)
+            H.push(`
+            <section>
+              <div class="section-head"><h2>The photo album</h2><span class="eyebrow">${pics.length} photos · tap to enlarge</span></div>
+              <div class="album" id="album">
+                ${pics
+                  .map((x) => {
+                    const c = P.find((p) => p.name === x.runner).color;
+                    return `<figure>
+                      <button type="button" data-src="${esc(photoUrl(x.photo))}" data-who="${esc(x.runner)}" aria-label="View ${esc(x.runner)}'s photo from ${dayN(x)}. Nov">
+                        <img src="${esc(photoUrl(x.photo))}" alt="" loading="lazy" decoding="async">
+                      </button>
+                      <figcaption style="border-top-color:${c}">
+                        ${x.note ? `<q>${esc(x.note)}</q>` : ""}
+                        <span>${esc(x.runner)} · ${dayN(x)}. Nov · ${fmt(x.km)} km</span>
+                      </figcaption>
+                    </figure>`;
+                  })
+                  .join("")}
+              </div>
+            </section>`);
+
+          // --- Outro ---
+          H.push(`
+            <section class="outro">
+              <div class="big">${finishers}/${NAMES.length} finishers.<br>${kr(owedTotal)} in fines.<br>1 snake 🐍</div>
+              <p>Same time next year? If you'd rather Kreftforeningen got something anyway: 10 kr per km you ran adds up to <b class="num">${kr(Math.round(total * 10))}</b> for the group.</p>
+            </section>`);
+
+          box.innerHTML = H.join("");
+          $("awPrev").addEventListener("click", awardBack);
+          $("awNext").addEventListener("click", awardForward);
+          heroTiles.forEach((_, i) => renderTile(i, false));
+          $("heroTiles").addEventListener("click", (e) => {
+            const b = e.target.closest("button[data-tile]");
+            if (!b) return;
+            const i = +b.dataset.tile;
+            if (tileShown.has(i)) tileShown.delete(i);
+            else tileShown.add(i);
+            renderTile(i, tileShown.has(i));
+          });
+          $("album")?.addEventListener("click", (e) => {
+            const b = e.target.closest("button[data-src]");
+            if (b) openPhoto(b.dataset.src, b.dataset.who);
+          });
+          renderAward(false);
+        }
+
+        // ---- award show ----
+        // ---- hero tiles (click to reveal; click again to hide) ----
+        let heroTiles = [];
+        const tileShown = new Set();
+        function renderTile(i, animate) {
+          const box = $("heroTiles");
+          const t = heroTiles[i];
+          let b = box.querySelector(`[data-tile="${i}"]`);
+          if (!b) {
+            b = document.createElement("button");
+            b.type = "button";
+            b.dataset.tile = i;
+            box.appendChild(b);
+          }
+          const shown = tileShown.has(i);
+          b.className =
+            "tile" +
+            (t.hot ? " hot" : "") +
+            (t.wide ? " wide" : "") +
+            (shown ? " shown" : "");
+          b.setAttribute("aria-expanded", String(shown));
+          b.innerHTML = `<span class="l">${esc(t.l)}</span>${
+            shown
+              ? `<span class="ans${animate ? " pop" : ""}"><span class="v num">${esc(t.v)}</span><span class="s">${esc(t.s)}</span></span>`
+              : `<span class="ans"><span class="v hid">?</span><span class="s">Tap to reveal</span></span>`
+          }`;
+        }
+
+        let awards = [],
+          awardIdx = 0,
+          awardShown = false;
+        function renderAward(animate) {
+          const stage = $("awardStage");
+          if (!stage || !awards.length) return;
+          const a = awards[awardIdx];
+          const lastOne = awardIdx === awards.length - 1;
+          stage.innerHTML = `
+            <div class="eyebrow">Award ${awardIdx + 1} of ${awards.length}</div>
+            <div class="emo" aria-hidden="true">${a.emo}</div>
+            <div class="t">${esc(a.title)}</div>
+            ${
+              awardShown
+                ? `<div class="reveal${animate ? " pop" : ""}">
+                    <div class="w">${a.ws.map((p) => `<span style="color:${p.color}">${esc(p.name)}</span>`).join("")}</div>
+                    <div class="st num">${esc(a.stat)}</div>
+                    <div class="q">${esc(a.q)}</div>
+                  </div>`
+                : `<div class="tease">Who's it going to? 🥁</div>`
+            }`;
+          $("awPrev").disabled = awardIdx === 0 && !awardShown;
+          $("awNext").textContent = !awardShown
+            ? "Reveal 🥁"
+            : lastOne
+              ? "Start over ↺"
+              : "Next award →";
+          $("awPips").innerHTML = awards
+            .map(
+              (_, i) =>
+                `<i class="${i === awardIdx ? "now" : i < awardIdx ? "done" : ""}"></i>`,
+            )
+            .join("");
+        }
+        function awardForward() {
+          if (!awardShown) {
+            awardShown = true;
+            renderAward(true);
+            return;
+          }
+          if (awardIdx === awards.length - 1) awardIdx = 0;
+          else awardIdx++;
+          awardShown = false;
+          renderAward(false);
+        }
+        function awardBack() {
+          // Hide the current winner first; from a hidden title, go back to the previous award (already revealed).
+          if (awardShown) awardShown = false;
+          else if (awardIdx > 0) {
+            awardIdx--;
+            awardShown = true;
+          }
+          renderAward(false);
+        }
+        document.addEventListener("keydown", (e) => {
+          if ($("summary").hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+          if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+          if (e.key === "ArrowRight" || e.key === "PageDown") {
+            e.preventDefault();
+            awardForward();
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            awardBack();
+          }
+        });
+
+        // ---- tabs ----
+        function showTab(name) {
+          const sum = name === "summary";
+          $("tracker").hidden = sum;
+          $("summary").hidden = !sum;
+          $("tabBtnTracker").setAttribute("aria-selected", String(!sum));
+          $("tabBtnSummary").setAttribute("aria-selected", String(sum));
+          if (sum) renderSummary();
+        }
+        $("tabBtnTracker").addEventListener("click", () => {
+          history.replaceState(null, "", location.pathname + location.search);
+          showTab("tracker");
+        });
+        $("tabBtnSummary").addEventListener("click", () => {
+          history.replaceState(null, "", "#summary");
+          showTab("summary");
+        });
+        window.addEventListener("hashchange", () =>
+          showTab(location.hash === "#summary" ? "summary" : "tracker"),
+        );
+
         function renderAll() {
           renderClock();
           renderStandings();
           renderChart();
           renderRuns();
+          if (!$("summary").hidden) renderSummary();
         }
+        showTab(location.hash === "#summary" ? "summary" : "tracker");
 
         // ---- form ----
         const pick = $("whoPick");
